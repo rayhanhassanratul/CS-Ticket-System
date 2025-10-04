@@ -56,15 +56,16 @@ const Customer = () => {
                 <div className="flex justify-between items-center">
                   <h2 className="font-semibold text-[18px]">{ticket.title}</h2>
                   <button
-                    className={`flex items-center gap-2 py-1 px-6 rounded-2xl ${
+                    className={`flex items-center justify-center flex-shrink-0 gap-1 sm:gap-2 py-1 px-2 sm:px-4 rounded-xl text-xs sm:text-sm md:text-base whitespace-nowrap ${
                       ticket.status === "Open" ? "bg-[#B9F8CF]" : "bg-[#F8F3B9]"
                     }`}
                   >
                     <img
                       src={ticket.status === "Open" ? openBtn : progressBtn}
                       alt=""
+                      className="w-3 h-3 sm:w-4 sm:h-4"
                     />
-                    {ticket.status}
+                    <span>{ticket.status}</span>
                   </button>
                 </div>
                 <p className="text-gray-400 font-[15px]">
@@ -77,12 +78,15 @@ const Customer = () => {
                       {ticket.priority}
                     </p>
                   </div>
-                  <div className="flex items-center gap-4">
-                    <p className="text-gray-400">{ticket.Customer}</p>
-                    <div className="flex items-center gap-1">
-                      <img src={calenderImg} alt="" />
-                      <p className="text-gray-400">{ticket.createdAt}</p>
-                    </div>
+                  <div className="flex items-center gap-1 flex-shrink-0">
+                    <img
+                      src={calenderImg}
+                      alt=""
+                      className="w-3 h-3 sm:w-4 sm:h-4"
+                    />
+                    <p className="text-gray-400 text-xs sm:text-sm truncate max-w-[80px] sm:max-w-[120px]">
+                      {ticket.createdAt}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -94,7 +98,7 @@ const Customer = () => {
             <h1 className="font-bold text-2xl ">Task Status</h1>
             {inProgress.length > 0 ? (
               inProgress.map((ti) => (
-                <div className=" w-[360px] h-[115px] flex flex-col bg-white rounded-xl p-3 mt-3  ">
+                <div className="w-auto md:w-[360px] h-[115px] flex flex-col bg-white rounded-xl p-3 mt-3  ">
                   <h2 className="mb-3">{ti.title} </h2>
                   <button
                     onClick={() => handleComplete(ti)}
