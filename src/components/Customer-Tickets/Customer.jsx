@@ -2,30 +2,61 @@ import React, { useEffect, useState } from "react";
 import calenderImg from "../../assets/calender.png";
 import openBtn from "../../assets/openBtn.png";
 import progressBtn from "../../assets/progressBtn.png";
+import Banner from "../Banner";
+import { toast } from "react-toastify";
 
 const Customer = () => {
   const [allTickets, setAllTickets] = useState([]);
+  const [inProgress, setInProgress] = useState([]);
+  const [resolved, setResolved] = useState([]);
+
   useEffect(() => {
     fetch(`data.json`)
       .then((res) => res.json())
       .then((data) => setAllTickets(data));
   }, []);
 
+  const handleAddToTask = (tic) => {
+    if (inProgress.find((t) => t.id === tic.id)) {
+      toast.warning("This Ticket is  Already Added In Progress");
+      return;
+    }
+    toast.success("Added in Progress");
+    setInProgress((prev) => [...prev, tic]);
+  };
+
+  const handleComplete = (ticket) => {
+    setInProgress((prev) => prev.filter((remove) => remove.id !== ticket.id));
+    setResolved((prev) => [...prev, ticket]);
+    setAllTickets((prev) =>
+      prev.filter((removeCard) => removeCard.id !== ticket.id)
+    );
+    toast.success("Ticket Resolved");
+  };
+
+  const countInProgress = () => inProgress.length;
+  const countResolved = () => resolved.length;
+
   return (
     <>
-      <div className=" flex flex-col md:flex-row">
+      <Banner
+        countInProgress={countInProgress()}
+        countResolved={countResolved()}
+      ></Banner>
+      <div className=" flex flex-col md:flex-row container mx-auto">
         <div className="container mx-auto p-7 bg-[#F5F5F5]  ">
           <h1 className="font-semibold text-2xl ml-3 pb-7">Customer Tickets</h1>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 shadow-md">
             {allTickets.map((ticket) => (
               <div
+                onClick={() => handleAddToTask(ticket)}
                 key={ticket.id}
-                className="rounded-2xl bg-white p-5 shadow-md"
+                className="rounded-2xl bg-white p-5 shadow-md cursor-pointer"
               >
                 <div className="flex justify-between items-center">
                   <h2 className="font-semibold text-[18px]">{ticket.title}</h2>
                   <button
-                    className={`flex items-center gap-2 py-1 px-3 rounded-2xl ${
+                    className={`flex items-center gap-2 py-1 px-6 rounded-2xl ${
                       ticket.status === "Open" ? "bg-[#B9F8CF]" : "bg-[#F8F3B9]"
                     }`}
                   >
@@ -59,15 +90,37 @@ const Customer = () => {
           </div>
         </div>
         <div className="p-6 bg-[#F5F5F5] pt-7">
-          <div>
-            <h1 className="font-bold text-2xl">Task Status</h1>
-            <p className="text-gray-400">
-              Select a ticket to add to Task Status
-            </p>
+          <div className="">
+            <h1 className="font-bold text-2xl ">Task Status</h1>
+            {inProgress.length > 0 ? (
+              inProgress.map((ti) => (
+                <div className=" w-[360px] h-[115px] flex flex-col bg-white rounded-xl p-3 mt-3  ">
+                  <h2 className="mb-3">{ti.title} </h2>
+                  <button
+                    onClick={() => handleComplete(ti)}
+                    className="btn  bg-[#02A53B] text-white"
+                  >
+                    Complete
+                  </button>
+                </div>
+              ))
+            ) : (
+              <div className="text-gray-400">
+                Select a ticket to add to Task Status
+              </div>
+            )}
           </div>
-          <div className="mt-6">
+          <div className="mt-6 ">
             <h1 className="font-bold text-2xl">Resolved Task</h1>
-            <p className="text-gray-400">No resolved tasks yet.</p>
+            {resolved.length > 0 ? (
+              resolved.map((ti) => (
+                <div className="bg-[#E0E7FF] px-4 py-2 rounded-xl mt-3">
+                  <h2>{ti.title} </h2>
+                </div>
+              ))
+            ) : (
+              <div className="text-gray-400">Incorrect Billing Address</div>
+            )}
           </div>
         </div>
       </div>

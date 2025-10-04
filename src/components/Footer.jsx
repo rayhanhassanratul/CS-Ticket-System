@@ -66,8 +66,8 @@ const Footer = () => {
           </nav>
         </div>
 
-        <div className="footer sm:footer-horizontal footer-center bg-black  p-4 text-white  ">
-          <aside className="border-t-2 border-gray-800 px-[580px] pt-9">
+        <div className="footer sm:footer-horizontal footer-center bg-black  p-4 text-white border-t-2 border-gray-800 ">
+          <aside className=" ">
             <p>© 2025 CS — Ticket System. All rights reserved</p>
           </aside>
         </div>

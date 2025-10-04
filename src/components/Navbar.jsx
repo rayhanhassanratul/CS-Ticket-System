@@ -3,7 +3,7 @@ import React from "react";
 const Navbar = () => {
   return (
     <>
-      <div className="navbar bg-base-100 shadow-sm container mx-auto ">
+      <div className="navbar   container mx-auto ">
         <div className="navbar-start">
           <div className="dropdown">
             <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -47,7 +47,7 @@ const Navbar = () => {
               </li>
             </ul>
           </div>
-          <a className="btn btn-ghost text-xl font-semibold">
+          <a className="btn btn-ghost md:text-xl text-base font-semibold mr-[-12px]">
             CS — Ticket System
           </a>
         </div>

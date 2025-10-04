@@ -8,7 +8,7 @@ const App = () => {
   return (
     <>
       <Navbar></Navbar>
-      <Banner></Banner>
+
       <Customer></Customer>
       <Footer></Footer>
     </>
