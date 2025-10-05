@@ -43,10 +43,10 @@ const Customer = () => {
         countInProgress={countInProgress()}
         countResolved={countResolved()}
       ></Banner>
-      <div className=" flex flex-col md:flex-row container mx-auto">
-        <div className="container mx-auto p-7 bg-[#F5F5F5]  ">
+      <div className=" flex flex-col md:flex-row gap-5 px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-24 w-full bg-[#F5F5F5] pb-20 pt-10 md:pt-0 ">
+        <div className=" w-full md:w-[82%] ">
           <h1 className="font-semibold text-2xl ml-3 pb-7">Customer Tickets</h1>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 shadow-md">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">
             {allTickets.map((ticket) => (
               <div
                 onClick={() => handleAddToTask(ticket)}
@@ -93,12 +93,12 @@ const Customer = () => {
             ))}
           </div>
         </div>
-        <div className="p-6 bg-[#F5F5F5] pt-7">
+        <div className=" bg-[#F5F5F5] pt-7 ">
           <div className="">
             <h1 className="font-bold text-2xl ">Task Status</h1>
             {inProgress.length > 0 ? (
               inProgress.map((ti) => (
-                <div className="w-auto md:w-[360px] h-[115px] flex flex-col bg-white rounded-xl p-3 mt-3  ">
+                <div className="w-auto md:w-[360px] h-[115px] flex flex-col bg-white rounded-md p-3 mt-3  ">
                   <h2 className="mb-3">{ti.title} </h2>
                   <button
                     onClick={() => handleComplete(ti)}

@@ -7,8 +7,8 @@ import mail from "../assets/mail.png";
 const Footer = () => {
   return (
     <>
-      <footer className="">
-        <div className="footer sm:footer-horizontal bg-neutral text-neutral-content p-10 container mx-auto justify-between">
+      <footer className=" w-full">
+        <div className="footer sm:footer-horizontal bg-neutral text-neutral-content  justify-between px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-24 py-16">
           {" "}
           <nav>
             <h1 className="text-2xl">CS — Ticket System</h1>

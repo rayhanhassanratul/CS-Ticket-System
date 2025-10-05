@@ -3,7 +3,7 @@ import React from "react";
 const Navbar = () => {
   return (
     <>
-      <div className="navbar container mx-auto flex flex-wrap justify-between items-center px-3 sm:px-6">
+      <div className="navbar  flex flex-wrap justify-between items-center px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-24">
         {/* Left side */}
         <div className="navbar-start">
           {/* Mobile dropdown */}
