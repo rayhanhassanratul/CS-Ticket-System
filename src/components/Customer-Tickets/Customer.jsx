@@ -43,7 +43,7 @@ const Customer = () => {
         countInProgress={countInProgress()}
         countResolved={countResolved()}
       ></Banner>
-      <div className=" flex flex-col md:flex-row gap-5 px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-24 w-full bg-[#F5F5F5] pb-20 pt-10 md:pt-0 ">
+      <div className=" flex flex-col md:flex-row gap-5 px-4 sm:px-6 md:px-8 lg:px-16 xl:px-20 2xl:px-24 w-full bg-[#F5F5F5] pb-20 pt-12 md:pt-0 ">
         <div className=" w-full md:w-[82%] ">
           <h1 className="font-semibold text-2xl ml-3 pb-7">Customer Tickets</h1>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 ">

@@ -1,16 +1,61 @@
-# React + Vite
+⚛️ React Concepts – Questions & Answers
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and clear explanation of important React fundamentals including JSX, State, Props, useState Hook, Sharing State, and Event Handling.
 
-Currently, two official plugins are available:
+🧩 1. JSX and Why Use It
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Q:
+JSX and Why Use It
 
-## React Compiler
+A:
+JSX is HTML inside JavaScript in React.
+It makes the code easier to read and write.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+🔁 2. State vs Props
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Q:
+State vs Props
+
+A:
+State is changeable data inside a component.
+Props are data passed from a parent component and are not changeable.
+
+---
+
+⚙️ 3. useState Hook
+
+Q:
+useState Hook
+
+A:
+The useState hook provides state and a function to update it for functional components.
+When the state is updated, React re-renders the UI automatically.
+
+---
+
+🔗 4. Share State
+
+Q:
+Share State
+
+A:
+State can be shared between components by:
+
+Lifting the state up
+
+Using the Context API
+
+Using a state management library like Redux
+
+---
+
+⚡ 5. Event Handling
+
+Q:
+Event Handling
+
+A:
+React uses camelCase for event names.
+You pass functions as event handlers, and React uses a system called SyntheticEvent for consistent behavior across browsers.
